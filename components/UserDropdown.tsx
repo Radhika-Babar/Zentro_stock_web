@@ -13,14 +13,13 @@ import {Button} from "@base-ui/react";
 import {Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
 import NavItem from "@/components/NavItem";
 
-const UserDropdown = () => {
+const UserDropdown = ({user} : {user: User}) => {
     const router = useRouter()
 
     const handleSignOut = async () => {
         router.push("/signin")
     }
 
-    const user = {name: "John", email: "johncontact@gmail.com"}
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
