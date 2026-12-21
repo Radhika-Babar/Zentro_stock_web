@@ -1,6 +1,16 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import {auth} from "@/lib/better-auth/auth";
+
+const AuthGuard = async ({children}:{children: React.ReactNode}) => {
+   const session = await auth.api.getSession({headers: await headers()})
+
+    if(session?.user) redirect("/")
+    return <>{children}</>
+}
 
 const Layout = ({children}:{children: React.ReactNode}) => {
     return (
@@ -10,7 +20,9 @@ const Layout = ({children}:{children: React.ReactNode}) => {
                     <Image src="/assets/icons/logo.svg" alt="Signalist logo" width={140} height={32}  className="h-8 w-auto"/>
                 </Link>
                 <div className="pb-6 lg:pb-8 flex-1">
-                    {children}
+                    <Suspense fallback={null}>
+                        <AuthGuard>{children}</AuthGuard>
+                    </Suspense>
                 </div>
             </section>
 

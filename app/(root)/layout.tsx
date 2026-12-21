@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import Header from "@/components/Header"
 import {auth} from "@/lib/better-auth/auth";
 import {headers} from "next/headers";
 import {redirect} from "next/navigation";
 
-const Layout = async  ({children}:{children: React.ReactNode}) => {
-    const session  = await auth.getSession({
+const AuthenticatedLayout = async ({children}:{children: React.ReactNode}) => {
+    const session  = await auth.api.getSession({
         headers: await headers(),
     })
 
@@ -24,6 +24,14 @@ const Layout = async  ({children}:{children: React.ReactNode}) => {
              </div>
         </main>
 
+    )
+}
+
+const Layout = ({children}:{children: React.ReactNode}) => {
+    return (
+        <Suspense fallback={null}>
+            <AuthenticatedLayout>{children}</AuthenticatedLayout>
+        </Suspense>
     )
 }
 export default Layout

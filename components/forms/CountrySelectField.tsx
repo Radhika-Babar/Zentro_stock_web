@@ -70,28 +70,30 @@ const CountrySelect = ({
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-                <Button
-                    id="country"
-                    type="button"
-                    variant="outline"
-                    role="combobox"
-                    aria-expanded={open}
-                    aria-label="Select your country"
-                    className="country-select-trigger w-full justify-between"
-                    onBlur={onBlur}
-                >
-                    {selectedCountry ? (
-                        <span className="flex items-center gap-2">
+            <PopoverTrigger
+                render={
+                    <Button
+                        id="country"
+                        type="button"
+                        variant="outline"
+                        role="combobox"
+                        aria-expanded={open}
+                        aria-label="Select your country"
+                        className="country-select-trigger w-full justify-between"
+                        onBlur={onBlur}
+                    />
+                }
+            >
+                {selectedCountry ? (
+                    <span className="flex items-center gap-2">
               <span>{getFlagEmoji(value)}</span>
               <span>{selectedCountry.label}</span>
             </span>
-                    ) : (
-                        <span>Select your country...</span>
-                    )}
+                ) : (
+                    <span>Select your country...</span>
+                )}
 
-                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                </Button>
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
             </PopoverTrigger>
 
             <PopoverContent

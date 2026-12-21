@@ -17,11 +17,11 @@ const Header = ({user}: {user: User}) => {
                         height={32}
                         className="h-8 w-auto"
                     />
-                    <nav className="hidden sm:block">
-                        <NavItem/>
-                    </nav>
-                    <UserDropdown user={user}/>
                 </Link>
+                <nav className="hidden sm:block">
+                    <NavItem/>
+                </nav>
+                <UserDropdown user={user}/>
             </div>
         </header>
     );
